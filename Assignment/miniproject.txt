@@ -1,0 +1,1 @@
+Mini Project 1: “Student Productivity Tracker” Objective: Combine loops, arrays, and file handling to build a console-based app that logs daily study hours and generates a weekly progress report. Trainer Coverage: Guide students to design menu-driven interface. Discuss file I/O for persistence.

@@ -1,0 +1,68 @@
+Session 10:StringsTopics:Declaring and handling strings.Common functions: strlen(), strcpy(), strcmp().Example: Create a username from name input.
+Task 1:Declare a string variable called songTitle and assign it the value 'Tum Hi Ho'. Print the length of the string using strlen().
+Answer:
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char songTitle[] = "Tum Hi Ho";
+
+    printf("Length: %zu\n", strlen(songTitle));
+
+    return 0;
+}
+Task 2:Take input for two usernames (as strings) and compare them using strcmp(). Display whether they are the same or different.
+Answer:
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char user1[50];
+    char user2[50];
+
+    printf("Enter first username: ");
+    scanf("%49s", user1);
+
+    printf("Enter second username: ");
+    scanf("%49s", user2);
+
+    if (strcmp(user1, user2) == 0) {
+        printf("Usernames are the same.\n");
+    } else {
+        printf("Usernames are different.\n");
+    }
+
+    return 0;
+}
+Task 3:Copy the string 'Flipkart' into another string variable called shoppingApp using strcpy(), then print the value of shoppingApp.<br><br><em><strong>Hint:</strong> Make sure to declare enough space for the destination string.</em>
+Answer:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char shoppingApp[10];
+    strcpy(shoppingApp, "Flipkart");
+    printf("%s\n", shoppingApp);
+    return 0;
+}
+Task 4:Build a small script that takes the user's full name as input and creates a username by copying only the first 5 characters using strcpy(). Print the generated username.<br><br><em><strong>Constraint:</strong> If the name is shorter than 5 characters, use the full name as the username.</em>
+Answer:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char fullName[100];
+    char username[6];
+
+    fgets(fullName, sizeof(fullName), stdin);
+    fullName[strcspn(fullName, "\n")] = '\0';
+
+    if (strlen(fullName) > 5) {
+        fullName[5] = '\0';
+    }
+
+    strcpy(username, fullName);
+    printf("%s\n", username);
+
+    return 0;
+}

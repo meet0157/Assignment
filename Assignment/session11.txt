@@ -1,0 +1,103 @@
+Session 11:PointersTopics:Pointer declaration, dereferencing, pointer arithmetic.Example: Swap numbers using pointers.Trainer Demo: Use memory diagram to explain address referencing.
+Task 1:Declare an integer variable called likes and a pointer variable called ptrLikes; assign likes a value, point ptrLikes to likes, and print both the value and the address stored in ptrLikes.
+Answer:
+#include <stdio.h>
+
+int main() {
+    int likes = 250;
+    int *ptrLikes = &likes;
+
+    printf("Value of likes (via ptrLikes): %d\n", *ptrLikes);
+    printf("Address stored in ptrLikes: %p\n", (void*)ptrLikes);
+
+    return 0;
+}
+Task 2:Write a function swapPlaylistCounts(int *a, int *b) that swaps the number of songs in two Spotify playlists using pointers, then call the function in main and print the swapped values.
+Answer:
+#include <stdio.h>
+
+void swapPlaylistCounts(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main() {
+    int playlist1 = 42;
+    int playlist2 = 88;
+
+    printf("Before swap: Playlist 1 = %d, Playlist 2 = %d\n", playlist1, playlist2);
+
+    swapPlaylistCounts(&playlist1, &playlist2);
+
+    printf("After swap:  Playlist 1 = %d, Playlist 2 = %d\n", playlist1, playlist2);
+
+    return 0;
+}
+Task 3:Given an array of 5 order amounts (e.g., Zomato orders), use a pointer to iterate through the array and print each amount along with its memory address.<br><br><em><strong>Hint:</strong> Use pointer arithmetic to move to the next element.</em>
+Answer:
+#include <stdio.h>
+
+int main() {
+    int orders[5] = {250, 480, 150, 620, 310};
+    int *ptr = orders;
+
+    for (int i = 0; i < 5; i++) {
+        printf("Order %d: Amount = %d | Address = %p\n", i + 1, *(ptr + i), (void*)(ptr + i));
+    }
+
+    return 0;
+}
+Task 4:Create a function incrementFollowers(int *followers, int n) that increases each follower count in an array (representing Instagram followers for 5 friends) by 100 using pointer arithmetic, then print the updated counts.
+Answer:
+#include <stdio.h>
+
+void incrementFollowers(int *followers, int n) {
+    for (int i = 0; i < n; i++) {
+        *(followers + i) += 100;
+    }
+}
+
+int main() {
+    int followers[5] = {1200, 450, 3100, 890, 1500};
+
+    incrementFollowers(followers, 5);
+
+    printf("Updated Follower Counts:\n");
+    for (int i = 0; i < 5; i++) {
+        printf("Friend %d: %d\n", i + 1, followers[i]);
+    }
+
+    return 0;
+}
+Task 5:Draw a simple memory diagram (on paper or using any drawing tool) showing how a pointer references the address of a variable, using the variables from your likes and ptrLikes example; label the variable, pointer, and address.
+Answer:
+MEMORY ADDRESS           VARIABLE           VALUE
+      +----------------+       +----------+       +-------+
+      |  0x7FFF1000    | ----> |  likes   | ----> |  250  |
+      +----------------+       +----------+       +-------+
+              ^
+              |
+              | (stores address: 0x7FFF1000)
+      +----------------+
+      |    ptrLikes    |
+      +----------------+
+      ```text
+       MEMORY ADDRESS           VARIABLE           VALUE
+      +----------------+       +----------+       +-------+
+      |  0x7FFF1000    | ----> |  likes   | ----> |  250  |
+      +----------------+       +----------+       +-------+
+              ^
+              |
+              | (stores address: 0x7FFF1000)
+      +----------------+
+      |    ptrLikes    |
+      +----------------+
+
+```
+
+### Labels
+
+* **Variable:** `likes` (stores value `250`)
+* **Pointer:** `ptrLikes` (stores address `0x7FFF1000`)
+* **Address:** `0x7FFF1000` (memory location of `likes`)

@@ -1,0 +1,109 @@
+Session 7:Nested Loops & Pattern PrintingTopics:Using nested loops for grids or triangle patterns.Example: Star pyramid pattern.
+Task 1:Use nested for loops to print a grid of emojis representing a 5x5 Instagram post feed, where each cell shows a 📷 symbol.
+Answer:
+#include <stdio.h>
+
+int main() {
+    int rows = 5;
+    int cols = 5;
+
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            printf("📷 ");
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+Task 2:Build a right-angled triangle pattern using nested loops, where each row displays increasing numbers starting from 1, similar to how a leaderboard on a gaming app shows rank numbers.
+Answer:
+1
+1 2
+1 2 3
+1 2 3 4
+1 2 3 4 5
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows = 5;
+
+    for (int i = 1; i <= rows; i++) {
+        for (int j = 1; j <= i; j++) {
+            cout << j << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+Task 3:Create a pattern that prints a pyramid of stars (*) with 6 rows, centered like the loading animation you see on BookMyShow when a page is loading.<br><br><em><strong>Hint:</strong> Use spaces to align the stars in the center for each row.</em>
+Answer:
+*
+    ***
+   *****
+  *******
+ *********
+***********
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows = 6;
+
+    for (int i = 1; i <= rows; i++) {
+        for (int j = 1; j <= rows - i; j++) {
+            cout << " ";
+        }
+        for (int k = 1; k <= 2 * i - 1; k++) {
+            cout << "*";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+Task 4:Write code using nested loops to print a pattern of alternating 0s and 1s in a grid, like the checkered background seen in some Spotify playlist covers (e.g., for a 4x4 grid, alternate 0 and 1 in each cell).
+Answer:
+0 1 0 1
+1 0 1 0
+0 1 0 1
+1 0 1 0
+#include <iostream>
+using namespace std;
+
+int main() {
+    int rows = 4;
+    int cols = 4;
+
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            cout << (i + j) % 2 << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+Task 5:Modify your pyramid pattern code to accept the number of rows as user input, so the user can set the height of the pyramid before printing.
+Answer:#include <stdio.h>
+
+int main() {
+    int rows;
+
+    printf("Enter number of rows: ");
+    scanf("%d", &rows);
+
+    for (int i = 1; i <= rows; i++) {
+        for (int j = 1; j <= rows - i; j++) {
+            printf(" ");
+        }
+        for (int k = 1; k <= 2 * i - 1; k++) {
+            printf("*");
+        }
+        printf("\n");
+    }
+
+    return 0;
+}

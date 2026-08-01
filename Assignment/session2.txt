@@ -1,0 +1,35 @@
+Session 2:Writing Your First C Program - Topics:Setting Up Environment -Installing a C Compiler (e.g., GCC), Choosing an IDE (DevC++. VS Code, Codeblocks, etc) Basic structure of C program (header, main, return).Compile and run using GCC or VS Code terminal.Example: “Hello, TOPS Technologies!”
+Task 1.Install GCC on your computer and verify the installation by running gcc --version in your terminal or command prompt.
+Answer: done
+Task 2:Open VS Code or DevC++ and create a new file named hello.c. Write a C program that prints 'Hello, Instagram World!' to the console
+Answer:
+#include <stdio.h>
+
+int main() {
+    printf("Hello, Instagram World!\n");
+    return 0;
+}
+Task 3:Identify and label the header, main function, and return statement in your hello.c program using comments.
+Answer:// 1. HEADER FILE: Includes standard input/output functions like printf()
+#include <stdio.h>
+
+// 2. MAIN FUNCTION: The entry point where execution begins
+int main() {
+    
+    printf("Hello, Instagram World!\n");
+
+    // 3. RETURN STATEMENT: Signals to the OS that the program executed successfully
+    return 0;
+}
+Task 4:Compile your hello.c file using the GCC command line (gcc hello.c -o hello) and run the output file to display the message in your terminal.<br><br><em><strong>Hint:</strong> On Windows, the output file will be hello.exe; on Linux/Mac, it will be hello.</em>
+Answer:
+ STEP 1 : gcc hello.c -o hello================
+
+/*         STEP 2 : .\hello.exe
+                        OR
+                    hello.exe
+
+          STEP 3 : OUTPUT
+
+                  HELLO INSTAGRAM WORLd !
+*/

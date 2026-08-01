@@ -1,0 +1,68 @@
+Session3:Data Types and VariablesTopics:Data types (int, float, char, double).Variable naming rules.Constants, literals.Example: Store and print student’s name, age, marks.
+Task 1:Declare variables for a Flipkart product: productName (as a string), price (float), and rating (double). Assign sample values and print each variable with its data type.
+Answer:#include <stdio.h>
+
+int main() {
+    char productName[] = "Wireless Earbuds"; 
+    float price = 1299.99f;                  
+    double rating = 4.5;                     
+    printf("Product Name  : %s\n", productName);
+    printf("Price         : ₹%.2f\n", price);
+    printf("Rating        : %.1f\n", rating);
+
+    return 0;
+}
+Task 2:Create a constant variable to store the GST rate (for example, 18%) and use it to calculate the final price of a Zomato order with a given base price.<br><br><em><strong>Constraint:</strong> The GST rate must not be changeable after its initial assignment.</em>
+Answer:#include <stdio.h>
+
+int main() {
+    
+    const float GST_RATE = 0.18f; 
+
+    float basePrice = 450.00f; 
+    float gstAmount = basePrice * GST_RATE;
+    float finalPrice = basePrice + gstAmount;
+
+    printf("Base Price  : ₹%.2f\n", basePrice);
+    printf("GST (18%%)   : ₹%.2f\n", gstAmount);
+    printf("Final Price : ₹%.2f\n", finalPrice);
+
+    return 0;
+}
+Task 3:Write a program that stores your favorite Spotify playlist's name (string), total number of songs (int), and average song duration in minutes (float). Print all values in a single formatted sentence.
+Answer:#include <stdio.h>
+
+int main() {
+    char playlistName[] = "Chill Beats";
+    int totalSongs = 25;
+    float avgDuration = 3.4f; 
+
+    printf("My favorite Spotify playlist is '%s', which has %d songs with an average duration of %.1f minutes.\n", 
+           playlistName, totalSongs, avgDuration);
+
+    return 0;
+}
+Task 4:Identify and correct the invalid variable names from this list: 1stPlayer, player_age, $score, total-marks, userName.<br><br><em><strong>Hint:</strong> Apply standard variable naming rules for your programming language.</em>
+Answer:Here is **Task 4** broken down in a super clear, easy-to-read way:
+
+1. ❌ **`1stPlayer`** → **INVALID**
+* **Reason:** Variable names **cannot start with a number**.
+* **Fix:** Change to `player1` or `firstPlayer`.
+
+
+2. ✅ **`player_age`** → **VALID**
+* **Reason:** Letters and underscores (`_`) are allowed.
+
+
+3. ❌ **`$score`** → **INVALID**
+* **Reason:** Special symbols like `$` are not allowed in C.
+* **Fix:** Change to `score`.
+
+
+4. ❌ **`total-marks`** → **INVALID**
+* **Reason:** Hyphens (`-`) are not allowed because C thinks you are trying to subtract (`total` minus `marks`).
+* **Fix:** Change to `total_marks` or `totalMarks`.
+
+
+5. ✅ **`userName`** → **VALID**
+* **Reason:** Standard CamelCase name using valid letters.

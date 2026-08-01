@@ -1,0 +1,146 @@
+Session 6:Loops (For, While, Do-While)Topics:Difference between entry-controlled and exit-controlled loops.Use cases (e.g., menu-driven programs).Example: Countdown timer using loops.
+Task 1:Write a program that prints the numbers from 10 down to 1 using a for loop, similar to a countdown timer.
+Answer:#include <stdio.h>
+
+int main() {
+    printf("Countdown Started:\n");
+
+    for (int i = 10; i >= 1; i--) {
+        printf("%d\n", i);
+    }
+
+    printf("Blast off!\n");
+
+    return 0;
+}
+Task 2:Create a menu-driven console app that lets the user: 1) View your favorite 3 IPL teams, 2) Add a new team, 3) Exit. Use a while loop to keep showing the menu until the user chooses Exit.<br><br><em><strong>Hint:</strong> Use input() (or Scanner in Java) to get the user's choice each time.</em>
+Answer:#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char teams[10][50] = {"Mumbai Indians", "Chennai Super Kings", "Royal Challengers Bengaluru"};
+    int teamCount = 3;
+    int choice = 0;
+
+    while (choice != 3) {
+        printf("\n=== IPL Fan App Menu ===\n");
+        printf("1. View favorite IPL teams\n");
+        printf("2. Add a new team\n");
+        printf("3. Exit\n");
+        printf("Enter your choice (1-3): ");
+        scanf("%d", &choice);
+        getchar();
+
+        switch (choice) {
+            case 1:
+                printf("\n--- Favorite IPL Teams ---\n");
+                for (int i = 0; i < teamCount; i++) {
+                    printf("%d. %s\n", i + 1, teams[i]);
+                }
+                break;
+            case 2:
+                if (teamCount < 10) {
+                    printf("\nEnter team name to add: ");
+                    fgets(teams[teamCount], sizeof(teams[teamCount]), stdin);
+                    teams[teamCount][strcspn(teams[teamCount], "\n")] = 0;
+                    teamCount++;
+                    printf("Team added successfully!\n");
+                } else {
+                    printf("\nList is full! Cannot add more teams.\n");
+                }
+                break;
+            case 3:
+                printf("\nExiting the program. Goodbye!\n");
+                break;
+            default:
+                printf("\nInvalid choice! Please choose between 1 and 3.\n");
+                break;
+        }
+    }
+
+    return 0;
+}
+Task 3:Build a 'Guess the Song' game like Spotify — the program randomly picks a song name from a list and asks the user to guess it. Use a do-while loop so the user can keep guessing until they get it right.<br><br><em><strong>Constraint:</strong> Use at least 3 song names of your choice.</em>
+Answer:
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <string.h>
+
+int main()
+{
+    char songs[3][50] = {
+        "Shape of You",
+        "Believer",
+        "Perfect"
+    };
+
+    char guess[50];
+    int randomSong;
+
+    srand(time(NULL));
+
+    randomSong = rand() % 3;
+
+    do
+    {
+        printf("\nGuess the Song!\n");
+        printf("Hint: It is a popular song.\n");
+
+        printf("Enter your guess: ");
+        scanf(" %[^\n]", guess);
+
+        if (strcmp(guess, songs[randomSong]) == 0)
+        {
+            printf("Correct! You guessed the song!\n");
+        }
+        else
+        {
+            printf("Wrong guess! Try again.\n");
+        }
+
+    } while (strcmp(guess, songs[randomSong]) != 0);
+
+    return 0;
+}
+Task 4:Explain with your own example the difference between entry-controlled and exit-controlled loops by writing a short code snippet for each (for/while vs do-while) and describing what happens if the loop condition is false at the start.
+Answer:1. Entry-Controlled Loops
+#include <stdio.h>
+
+int main() {
+    int bankBalance = 0;
+
+    while (bankBalance > 0) {
+        printf("Withdrawing money... Remaining: %d\n", bankBalance);
+        bankBalance -= 100;
+    }
+
+    printf("Loop finished. Bank balance: %d\n", bankBalance);
+
+    return 0;
+}
+What happens if the condition is false initially?
+Since bankBalance is 0, the condition bankBalance > 0 is false immediately.
+
+The loop body is skipped completely and printed output goes straight to "Loop finished. Bank balance: 0".
+2. Exit-Controlled Loop
+#include <stdio.h>
+
+int main() {
+    int bankBalance = 0;
+
+    do {
+        printf("ATM Processing... Checking balance: %d\n", bankBalance);
+        bankBalance -= 100;
+    } while (bankBalance > 0);
+
+    printf("Loop finished. Final balance: %d\n", bankBalance);
+
+    return 0;
+}
+What happens if the condition is false initially?
+Even though bankBalance is 0, the code enters the do block first, prints "ATM Processing...", and updates bankBalance to -100.
+
+Only then does it check while (bankBalance > 0). Seeing -100 > 0 is false, it exits the loop.
+
+Result: The loop body ran 1 time despite starting with a false condition.

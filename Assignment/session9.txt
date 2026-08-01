@@ -1,0 +1,72 @@
+Session 9:ArraysTopics:1D & 2D Arrays, Array Traversal.Example: Record 7-day screen time & calculate average.
+Task 1:Declare a 1D array called dailySteps with 7 elements to store your step count for each day of the week, assign sample values, and print each value using a loop.
+Answer:#include <stdio.size_t>
+#include <stdio.h>
+
+int main()
+ {
+    int dailySteps[7] = {8500, 10200, 7800, 9100, 11500, 6400, 12000};
+
+    for (int i = 0; i < 7; ++i) {
+        printf("%d\n", dailySteps[i]);
+    }
+
+    return 0;
+}
+Task 2:Create a 2D array called playlistRatings to store ratings for 3 Spotify playlists over 5 days (rows = playlists, columns = days). Fill it with sample numbers and print the ratings for the second playlist.
+Answer:#include <iostream>
+
+int main() {
+    double playlistRatings[3][5] = {
+        {4.2, 4.5, 4.3, 4.6, 4.8},
+        {3.8, 4.0, 4.1, 3.9, 4.2},
+        {4.9, 4.8, 5.0, 4.9, 4.9}
+    };
+
+    for (int col = 0; col < 5; ++col) {
+        std::cout << playlistRatings[1][col] << " ";
+    }
+    std::cout << std::endl;
+
+    return 0;
+}
+Task 3:Build a function that takes a 1D array of 7 integers representing your daily Zomato order amounts and calculates the average spend for the week.<br><br><em><strong>Hint:</strong> Use a loop to sum the values, then divide by the array length.</em>
+Answer:#include <iostream>
+
+float calculateAverageSpend(const int orders[], int length) {
+    int sum = 0;
+    for (int i = 0; i < length; i++) {
+        sum += orders[i];
+    }
+    return static_cast<float>(sum) / length;
+}
+
+int main() {
+    int zomatoOrders[7] = {250, 400, 180, 320, 500, 650, 200};
+
+    float average = calculateAverageSpend(zomatoOrders, 7);
+    std::cout << "Average weekly spend: ₹" << average << std::endl;
+
+    return 0;
+}
+Task 4:Given a 2D array called cricketScores where each row represents an IPL match and columns represent runs scored by each team, write code to print the highest score from each match.
+Answer:#include <iostream>
+
+void printHighestScores(int scores[][2], int matches) {
+    for (int i = 0; i < matches; i++) {
+        int max = (scores[i][0] > scores[i][1]) ? scores[i][0] : scores[i][1];
+        std::cout << "Match " << i + 1 << " Highest Score: " << max << std::endl;
+    }
+}
+
+int main() {
+    int cricketScores[3][2] = {
+        {185, 192},
+        {210, 205},
+        {164, 168}
+    };
+
+    printHighestScores(cricketScores, 3);
+
+    return 0;
+}

@@ -1,0 +1,90 @@
+Session 13:File HandlingTopics:Open, write, read, close files.Modes: r, w, a.Example: Write and read “daily goals.txt.”
+Task 1:Create a file called playlist.txt and write the names of your top 3 favorite songs from Spotify into it using write mode (w).
+Answer:
+#include <stdio.h>
+
+int main() {
+    FILE *file = fopen("playlist.txt", "w");
+
+    if (file == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+
+    fprintf(file, "Shape of You\n");
+    fprintf(file, "Love Yourself\n");
+    fprintf(file, "Blinding Lights\n");
+
+    fclose(file);
+    printf("Songs successfully written to playlist.txt\n");
+
+    return 0;
+}
+Task 2:Open playlist.txt in read mode (r) and display each song name on a separate line in the console.
+Answer:
+#include <stdio.h>
+
+int main() {
+    FILE *file = fopen("playlist.txt", "r");
+    char song[100];
+
+    if (file == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+
+    printf("--- Playlist Content ---\n");
+    while (fgets(song, sizeof(song), file) != NULL) {
+        printf("%s", song);
+    }
+
+    fclose(file);
+    return 0;
+}
+Task 3:Add two more song names to playlist.txt without deleting the existing ones by opening the file in append mode (a).
+Answer:
+#include <stdio.h>
+
+int main() {
+    FILE *file = fopen("playlist.txt", "a");
+
+    if (file == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+
+    fprintf(file, "Crazy in Love\n");
+    fprintf(file, "Stay\n");
+
+    fclose(file);
+    printf("Appended new songs to playlist.txt\n");
+
+    return 0;
+}
+Task 4:Write a program that reads all song names from playlist.txt and prints only those that contain the word 'love' (case-insensitive).<br><br><em><strong>Hint:</strong> Use the 'in' keyword or equivalent string method for filtering.</em>
+Answer:
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main() {
+    FILE *file = fopen("playlist.txt", "r");
+    char line[100], lower[100];
+
+    if (file == NULL) return 1;
+
+    while (fgets(line, sizeof(line), file)) {
+        int i;
+        for (i = 0; line[i] != '\0'; i++) {
+            lower[i] = tolower(line[i]);
+        }
+        lower[i] = '\0';
+
+        if (strstr(lower, "love")) {
+            printf("%s", line);
+        }
+    }
+
+    fclose(file);
+    return 0;
+}

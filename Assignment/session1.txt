@@ -1,0 +1,64 @@
+Session 1:What is Programming?Topics:Define “program” and “programming language.”Explain compilers and interpreters.Discuss importance of algorithms and flowcharts.Trainer Activity: Draw a flowchart for “Ordering food online.”
+Task 1: Definition of a 'Program' & Real-Life Example
+A program is a set of step-by-step instructions given to a computer to execute specific tasks and solve a problem. It acts as a bridge between human logic and computer hardware, enabling digital devices to process input data and generate the desired output automatically.
+
+Real-life example: On Instagram, when you tap the "Heart" button on a post, a program behind the scenes updates the post's like count, changes the heart icon color to red, and sends a notification to the creator of that post.
+
+Task 2: Popular Programming Languages & Execution Types
+Python — Interpreted (Executes code line-by-line using an interpreter, though it compiles to bytecode under the hood).
+
+C++ / C — Compiled (Translates the entire source code directly into machine code before execution).
+
+Java — Both (Compiled and Interpreted) (Source code is compiled into intermediate Bytecode, which is then interpreted/executed by the Java Virtual Machine (JVM)).
+
+Task 3: Flowchart for Booking a Movie Ticket on BookMyShow
+Here is a step-by-step textual outline and visual flowchart representation you can easily draw on paper or recreate in drawing tools like Lucidchart or Canva:
+
+Plaintext
+       [ Start ]
+           │
+           ▼
+   [ Open BookMyShow App ]
+           │
+           ▼
+    [ Select City ]
+           │
+           ▼
+   [ Select Movie ]
+           │
+           ▼
+[ Choose Date & Show Time ]
+           │
+           ▼
+   [ Select Seats ]
+           │
+           ▼
+/ Is Payment Successful? /
+    │              │
+   NO             YES
+    │              │
+    ▼              ▼
+[ Retry Payment ] [ Receive Confirmation & Ticket ]
+                       │
+                       ▼
+                    ( End )
+Task 4: Algorithm for Ordering Food on Swiggy
+Start
+
+1)Open the Swiggy application on your smartphone.
+
+2)Set/Confirm your current delivery location.
+
+3)Browse or Search for your desired restaurant or food item.
+
+4)Select items and tap Add to Cart.
+
+5)Go to Cart and review the selected items, bill summary, and delivery address.
+
+6)Proceed to Payment and select your preferred payment method (UPI, Card, Net Banking, or COD).
+
+7)Enter payment details and complete the transaction.
+
+8)Receive order confirmation and view the order tracking status.
+
+9)End

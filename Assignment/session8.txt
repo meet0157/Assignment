@@ -1,0 +1,199 @@
+Session 8:FunctionsTopics:Declaration, Definition, Calling.Pass-by-value vs pass-by-reference.
+Task 1:Declare a function called getUserInitials that takes a user's full name (like 'Virat Kohli') and returns their initials in uppercase (e.g., 'VK'). Call this function with your favorite cricketer's name and print the result.
+Answer:
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+char* getUserInitials(char name[])
+{
+    static char initials[3];
+
+    int i = 0;
+    int j = 0;
+
+    // First character
+    initials[j++] = toupper(name[0]);
+
+    // Find space and take next character
+    while (name[i] != '\0')
+    {
+        if (name[i] == ' ' && name[i + 1] != '\0')
+        {
+            initials[j++] = toupper(name[i + 1]);
+            break;
+        }
+
+        i++;
+    }
+
+    initials[j] = '\0';
+
+    return initials;
+}
+
+int main()
+{
+    char name[] = "Virat Kohli";
+
+    printf("Name: %s\n", name);
+    printf("Initials: %s\n", getUserInitials(name));
+
+    return 0;
+}
+
+Task 2:Create a function addToCart that takes a shopping cart array and a product name, adds the product to the cart, and prints the updated cart. Demonstrate how passing the cart array by reference allows changes to persist outside the function.<br><br><em><strong>Hint:</strong> In languages like JavaScript, arrays are passed by reference. In C/C++, use pointers for reference behavior.</em>
+Answer:
+#include <stdio.h>
+#include <string.h>
+
+void addToCart(char cart[][50], int *cartSize, char productName[])
+{
+    strcpy(cart[*cartSize], productName);
+    (*cartSize)++;
+
+    printf("\nUpdated Cart:\n");
+
+    for (int i = 0; i < *cartSize; i++)
+    {
+        printf("%d. %s\n", i + 1, cart[i]);
+    }
+}
+
+int main()
+{
+    char cart[10][50] = {
+        "Mobile",
+        "Headphones"
+    };
+
+    int cartSize = 2;
+
+    printf("Original Cart:\n");
+
+    for (int i = 0; i < cartSize; i++)
+    {
+        printf("%d. %s\n", i + 1, cart[i]);
+    }
+
+    addToCart(cart, &cartSize, "Smart Watch");
+
+    printf("\nCart after function call:\n");
+
+    for (int i = 0; i < cartSize; i++)
+    {
+        printf("%d. %s\n", i + 1, cart[i]);
+    }
+
+    return 0;
+}
+
+Task 3:Write two functions: increaseFollowersByValue and increaseFollowersByReference. Each should take a followers count and add 1000 to it, but one should use pass-by-value and the other pass-by-reference. Show how the original followers count changes (or doesn't) after calling each function.
+Answer:
+#include <stdio.h>
+
+void increaseFollowersByValue(int followers)
+{
+    followers = followers + 1000;
+
+    printf("Inside function: %d\n", followers);
+}
+
+int main()
+{
+    int followers = 5000;
+
+    printf("Before function: %d\n", followers);
+
+    increaseFollowersByValue(followers);
+
+    printf("After function: %d\n", followers);
+
+    return 0;
+}
+// USING POINTER 
+#include <stdio.h>
+
+void increaseFollowersByReference(int *followers)
+{
+    *followers = *followers + 1000;
+}
+
+int main()
+{
+    int followers = 5000;
+
+    printf("Before function: %d\n", followers);
+
+    increaseFollowersByReference(&followers);
+
+    printf("After function: %d\n", followers);
+
+    return 0;
+}
+
+/*DIRECT PASS - BY REFERENCE IS NOT POSSIBLE BUT USER CAN 
+        ORIGINAL VARIABLE MODIFY USING POINTER */
+Task 4:Build a function formatPrice that takes a price in rupees and returns a string formatted like Flipkart's price tag (e.g., '₹1,599'). Use this function to display prices for three different products.
+Answer:
+#include <stdio.h>
+
+char* formatPrice(int price)
+{
+    static char formatted[20];
+
+    if (price >= 1000)
+    {
+        sprintf(formatted, "₹%d,%03d", price / 1000, price % 1000);
+    }
+    else
+    {
+        sprintf(formatted, "₹%d", price);
+    }
+
+    return formatted;
+}
+
+int main()
+{
+    int price1 = 1599;
+    int price2 = 2499;
+    int price3 = 999;
+
+    printf("Mobile: %s\n", formatPrice(price1));
+    printf("Headphones: %s\n", formatPrice(price2));
+    printf("Mouse: %s\n", formatPrice(price3));
+
+    return 0;
+}
+
+
+Task 5:Refactor an existing function you wrote above to make it reusable for both product names and usernames (for example, a function that capitalizes the first letter of any string).<br><br><em><strong>Constraint:</strong> The refactored function should work for any string input, not just a specific use case.</em>
+Answer:
+#include <stdio.h>
+#include <ctype.h>
+
+void capitalizeFirstLetter(char text[])
+{
+    if (text[0] != '\0')
+    {
+        text[0] = toupper(text[0]);
+    }
+}
+
+int main()
+{
+    char productName[] = "mobile";
+    char username[] = "kartik";
+    char city[] = "ahmedabad";
+
+    capitalizeFirstLetter(productName);
+    capitalizeFirstLetter(username);
+    capitalizeFirstLetter(city);
+
+    printf("Product: %s\n", productName);
+    printf("Username: %s\n", username);
+    printf("City: %s\n", city);
+
+    return 0;
+}

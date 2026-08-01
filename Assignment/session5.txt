@@ -1,0 +1,145 @@
+Session 5:Conditional StatementsTopics:If, Else If Ladder, Nested If, Switch Case.Example: “Study Mood Bot” – takes user’s input and prints motivation message
+Task 1:Create a simple IPL Fan Bot that takes your favorite IPL team name as input and uses if-else-if statements to print a unique cheer message for each team (e.g., 'Go Mumbai Indians!', 'Chennai Super Kings for the win!'). If the team is not recognized, print 'Team not found!'
+answer:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char team[50];
+
+    printf("Enter your favorite IPL team name: ");
+    fgets(team, sizeof(team), stdin);
+    team[strcspn(team, "\n")] = 0;
+
+    if (strcasecmp(team, "MI") == 0 || strcasecmp(team, "Mumbai Indians") == 0) {
+        printf("Duniya Hila Denge Hum! Go Mumbai Indians!\n");
+    } 
+    else if (strcasecmp(team, "CSK") == 0 || strcasecmp(team, "Chennai Super Kings") == 0) {
+        printf("Whistle Podu! Chennai Super Kings for the win!\n");
+    } 
+    else if (strcasecmp(team, "RCB") == 0 || strcasecmp(team, "Royal Challengers Bengaluru") == 0) {
+        printf("Ee Sala Cup Namde! Play Bold RCB!\n");
+    } 
+    else if (strcasecmp(team, "KKR") == 0 || strcasecmp(team, "Kolkata Knight Riders") == 0) {
+        printf("Korbo Lorbo Jeetbo! Go KKR!\n");
+    } 
+    else if (strcasecmp(team, "GT") == 0 || strcasecmp(team, "Gujarat Titans") == 0) {
+        printf("Aava De! Let's Go Gujarat Titans!\n");
+    } 
+    else if (strcasecmp(team, "SRH") == 0 || strcasecmp(team, "Sunrisers Hyderabad") == 0) {
+        printf("Orange Army! Go Sunrisers Hyderabad!\n");
+    } 
+    else if (strcasecmp(team, "DC") == 0 || strcasecmp(team, "Delhi Capitals") == 0) {
+        printf("Roar Macha! Go Delhi Capitals!\n");
+    } 
+    else if (strcasecmp(team, "PBKS") == 0 || strcasecmp(team, "Punjab Kings") == 0) {
+        printf("Sadda Punjab! Go Punjab Kings!\n");
+    } 
+    else if (strcasecmp(team, "RR") == 0 || strcasecmp(team, "Rajasthan Royals") == 0) {
+        printf("Halla Bol! Go Rajasthan Royals!\n");
+    } 
+    else if (strcasecmp(team, "LSG") == 0 || strcasecmp(team, "Lucknow Super Giants") == 0) {
+        printf("Adab Se Harayenge! Go Lucknow Super Giants!\n");
+    } 
+    else {
+        printf("Team not found!\n");
+    }
+
+    return 0;
+}
+Task 2:Build a Zomato-style food suggestion tool: take the user's preferred meal time ('breakfast', 'lunch', 'dinner', or 'snack') and use a switch-case statement to suggest a popular dish for that time. If the input doesn't match any meal, suggest 'Try some fruits!'.
+Answer:#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char mealTime[20];
+
+    printf("Enter meal time (breakfast, lunch, dinner, snack): ");
+    scanf("%19s", mealTime);
+
+    int choice = 0;
+
+    if (strcasecmp(mealTime, "breakfast") == 0) {
+        choice = 1;
+    } else if (strcasecmp(mealTime, "lunch") == 0) {
+        choice = 2;
+    } else if (strcasecmp(mealTime, "dinner") == 0) {
+        choice = 3;
+    } else if (strcasecmp(mealTime, "snack") == 0) {
+        choice = 4;
+    }
+
+    switch (choice) {
+        case 1:
+            printf("How about some fresh Masala Dosa or Poha?\n");
+            break;
+        case 2:
+            printf("We suggest a delicious Paneer Thali or Chicken Biryani!\n");
+            break;
+        case 3:
+            printf("Enjoy a light Dal Tadka with Roti or Butter Chicken!\n");
+            break;
+        case 4:
+            printf("Grab a hot Samosa with Tea or some Veg Momos!\n");
+            break;
+        default:
+            printf("Try some fruits!\n");
+            break;
+    }
+
+    return 0;
+}
+Task 3:Create a Flipkart discount calculator that asks the user for the total cart amount. Use nested if statements to check: if amount > 2000, apply 20% discount; else if amount > 1000, apply 10% discount; else, no discount. Print the final amount to pay.<br><br><em><strong>Hint:</strong> Use nested ifs to check each discount slab.</em>
+Answer:#include <stdio.h>
+
+int main() {
+    float cartAmount, discount = 0.0, finalAmount;
+
+    printf("Enter total cart amount: ");
+    scanf("%f", &cartAmount);
+
+    if (cartAmount > 2000) {
+        discount = 0.20 * cartAmount;
+    } else {
+        if (cartAmount > 1000) {
+            discount = 0.10 * cartAmount;
+        } else {
+            discount = 0.0;
+        }
+    }
+
+    finalAmount = cartAmount - discount;
+
+    printf("Original Amount : ₹%.2f\n", cartAmount);
+    printf("Discount Applied: ₹%.2f\n", discount);
+    printf("Final Payable Amount: ₹%.2f\n", finalAmount);
+
+    return 0;
+}
+Task 4:Write a program that takes a user's age and checks eligibility for three things using if-else statements: if age >= 18, print 'Eligible for Driving License'; if age >= 21, also print 'Eligible for Credit Card'; if age >= 25, also print 'Eligible for Car Rental'. Print all applicable messages for the given age.
+Answer:#include <stdio.h>
+
+int main() {
+    int age;
+
+    printf("Enter your age: ");
+    scanf("%d", &age);
+
+    if (age >= 18) {
+        printf("Eligible for Driving License\n");
+    }
+    
+    if (age >= 21) {
+        printf("Eligible for Credit Card\n");
+    }
+    
+    if (age >= 25) {
+        printf("Eligible for Car Rental\n");
+    }
+
+    if (age < 18) {
+        printf("Not eligible for any of these options yet.\n");
+    }
+
+    return 0;
+}

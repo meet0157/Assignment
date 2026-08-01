@@ -1,0 +1,125 @@
+Session 4:Operators and ExpressionsTopics:Arithmetic, Logical, Relational, Increment/Decrement.Operator precedence.Example: Simple calculator for addition, subtraction, etc.
+Task 1:Create a simple JavaScript function called calculateTotal that takes two numbers: itemPrice and quantity, and returns the total bill amount using arithmetic operators.
+Answer:
+#include <stdio.h>
+
+float calculateTotal(float itemPrice, int quantity)
+{
+    return itemPrice * quantity;
+}
+
+int main()
+{
+    float itemPrice = 500;
+    int quantity = 3;
+
+    float total = calculateTotal(itemPrice, quantity);
+
+    printf("Total Bill: %.2f\n", total);
+
+    return 0;
+}
+Task 2:Build a Flipkart-style discount calculator: given product price, discount percentage, and a boolean isMember, use arithmetic and logical operators to calculate the final price (apply an extra 5% off if isMember is true).
+Answer:
+#include <stdio.h>
+
+int main()
+{
+    float price = 2000;
+    float discountPercentage = 10;
+    int isMember = 1;   // 1 = Yes, 0 = No
+
+    float discount;
+    float finalPrice;
+
+    discount = price * discountPercentage / 100;
+
+    finalPrice = price - discount;
+
+    if (isMember == 1)
+    {
+        finalPrice = finalPrice - (finalPrice * 5 / 100);
+    }
+
+    printf("Original Price: %.2f\n", price);
+    printf("Discount: %.2f%%\n", discountPercentage);
+    printf("Member: %d\n", isMember);
+    printf("Final Price: %.2f\n", finalPrice);
+
+    return 0;
+}
+Task 3:Write a function isEligibleForOffer that takes a user's age and total order value, and returns true if the user is 18 or older AND the order value is above 500, otherwise false.<br><br><em><strong>Hint:</strong> Use relational and logical operators together.</em>
+Answer:
+#include <stdio.h>
+
+int isEligibleForOffer(int age, float orderValue)
+{
+    return age >= 18 && orderValue > 500;
+}
+
+int main()
+{
+    int age = 20;
+    float orderValue = 700;
+
+    int result = isEligibleForOffer(age, orderValue);
+
+    printf("Eligible for Offer: %d\n", result);
+
+    return 0;
+}
+
+Task 4:Given three variables: likes, comments, and shares (all numbers), write code to check if a post is 'trending' on Instagram (at least 1000 likes OR more than 200 comments AND at least 50 shares). Print the result.
+Answer:
+#include <stdio.h>
+
+int main()
+{
+    int likes = 1200;
+    int comments = 150;
+    int shares = 60;
+
+    int trending;
+
+    trending = likes >= 1000 || (comments > 200 && shares >= 50);
+
+    printf("Trending: %d\n", trending);
+
+    return 0;
+}
+
+Task 5:Write a code snippet that demonstrates the difference between pre-increment (++count) and post-increment (count++) by logging the values before and after using both on a followerCount variable.
+Answer:#include <stdio.h>
+
+int main() {
+    int followerCount1 = 100;
+    
+    printf("--- POST-INCREMENT (followerCount++) ---\n");
+    printf("Initial value: %d\n", followerCount1);
+    
+    int resultPost = followerCount1++; 
+    
+    printf("Value in expression: %d\n", resultPost);
+    printf("Value after operation: %d\n\n", followerCount1);
+
+    int followerCount2 = 100;
+    
+    printf("--- PRE-INCREMENT (++followerCount) ---\n");
+    printf("Initial value: %d\n", followerCount2);
+    
+    int resultPre = ++followerCount2; 
+    
+    printf("Value in expression: %d\n", resultPre);
+    printf("Value after operation: %d\n", followerCount2);
+
+    return 0;
+}
+--- POST-INCREMENT (followerCount++) ---
+Initial value     : 100
+Value in expression: 100 (used old value)
+Value after operation: 101 (incremented now)
+
+--- PRE-INCREMENT (++followerCount) ---
+Initial value     : 100
+Value in expression: 101 (used updated value)
+Value after operation: 101
